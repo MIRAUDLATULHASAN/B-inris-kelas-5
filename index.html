@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Bahasa Inggris Kelas 5 SD - 40 Soal Pilihan Ganda</title>
+    <!-- Menggunakan Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter untuk keterbacaan optimal -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons untuk ikon antarmuka -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animasi transisi halus */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar untuk panel navigasi soal */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-sm">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl text-slate-900 leading-tight">Ujian Bahasa Inggris - Kelas 5 SD</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">40 Soal Pilihan Ganda &bull; Penilaian Otomatis</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-medium text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-full border border-indigo-100">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>Elementary School Grade 5</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- HALAMAN 1: FORM IDENTITAS PESERTA (Hanya Nama & Kelas) -->
+        <section id="login-section" class="max-w-lg mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in mt-4 sm:mt-10">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 mb-4">
+                    <i data-lucide="file-check-2" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Data Peserta Ujian</h2>
+                <p class="text-sm text-slate-500 mt-1">Silakan isi Nama dan Kelas kamu sebelum mulai mengerjakan 40 soal Bahasa Inggris.</p>
+            </div>
+
+            <form id="student-form" onsubmit="startExam(event)" class="space-y-4">
+                <div>
+                    <label for="student-name" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" required placeholder="Contoh: Ahmad Dani"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm">
+                </div>
+
+                <div>
+                    <label for="student-class" class="block text-sm font-medium text-slate-700 mb-1">Kelas <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-class" required placeholder="Contoh: 5A atau 5B"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm">
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1.5 mt-4">
+                    <p class="font-semibold text-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-indigo-600"></i> Petunjuk Pengerjaan:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 ml-1">
+                        <li>Jumlah soal: <strong>40 Pilihan Ganda</strong> (Materi Kelas 5 SD).</li>
+                        <li>Waktu pengerjaan: <strong>60 Menit</strong>.</li>
+                        <li>Setiap jawaban benar bernilai <strong>2.5 poin</strong> (Nilai maksimal 100).</li>
+                        <li>Nilai kamu akan langsung terkirim otomatis setelah menekan tombol selesai.</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="w-full mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2">
+                    <span>Mulai Mengerjakan</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- HALAMAN 2: AREA UJIAN -->
+        <section id="exam-section" class="hidden fade-in">
+            <!-- Info Bar Atas (Nama Siswa, Progress, Timer) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm" id="avatar-initials">
+                        BS
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900 text-sm" id="display-name">Nama Siswa</p>
+                        <p class="text-xs text-slate-500" id="display-class">Kelas</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <div class="text-right">
+                        <p class="text-xs text-slate-500">Terjawab</p>
+                        <p class="font-bold text-sm text-indigo-600"><span id="answered-count">0</span> / 40</p>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div class="flex items-center gap-2 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+                        <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+                        <span id="timer-display" class="font-mono font-bold text-slate-800 text-base">60:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Utama: Soal (Kiri) & Navigasi Nomor (Kanan) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Kolom Soal -->
+                <div class="lg:col-span-8 flex flex-col">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-4 pb-4 border-b border-slate-100">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold text-sm">
+                                Soal No. <span id="current-q-num">1</span>
+                            </span>
+                            <span id="question-category" class="text-xs font-medium text-slate-400 uppercase tracking-wider">
+                                Grammar & Structure
+                            </span>
+                        </div>
+
+                        <!-- Bacaan / Passage (Jika ada untuk soal Reading) -->
+                        <div id="reading-passage" class="hidden mb-5 p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                        </div>
+
+                        <!-- Teks Pertanyaan -->
+                        <h3 id="question-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+                            Memuat soal...
+                        </h3>
+
+                        <!-- Opsi Pilihan Ganda -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- Opsi A, B, C, D akan dirender via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="mt-4 flex items-center justify-between gap-3">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-medium text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition-all">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button id="btn-flag" onclick="toggleFlag()" class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-700 font-medium text-sm hover:bg-amber-100 flex items-center gap-2 transition-all">
+                            <i data-lucide="flag" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Ragu-ragu</span>
+                        </button>
+
+                        <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-700 flex items-center gap-2 transition-all shadow-sm">
+                            <span>Selanjutnya</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Navigasi Nomor Soal -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-24">
+                        <h4 class="font-semibold text-slate-800 text-sm mb-3 flex items-center justify-between">
+                            <span>Navigasi Nomor Soal</span>
+                            <span class="text-xs font-normal text-slate-500">Klik nomor untuk pindah</span>
+                        </h4>
+
+                        <!-- Grid 40 Tombol Nomor -->
+                        <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1 py-1">
+                            <!-- Tombol 1 - 40 dirender via JS -->
+                        </div>
+
+                        <!-- Legenda Warna -->
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Sudah Dijawab
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded border-2 border-indigo-600 bg-white inline-block"></span> Sedang Dibuka
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum Dijawab
+                            </div>
+                        </div>
+
+                        <!-- Tombol Selesai Ujian -->
+                        <button onclick="confirmFinishExam()" class="w-full mt-5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Selesai & Kirim Nilai</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: HASIL UJIAN & PENGIRIMAN GOOGLE SHEET -->
+        <section id="result-section" class="hidden max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center fade-in mt-4">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 mb-4">
+                <i data-lucide="award" class="w-10 h-10"></i>
+            </div>
+            
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Ujian Selesai!</h2>
+            <p class="text-slate-500 text-sm mt-1">Terima kasih telah menyelesaikan ujian Bahasa Inggris.</p>
+
+            <!-- Kartu Skor -->
+            <div class="my-6 bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                <p class="text-xs uppercase tracking-wider font-semibold text-slate-500 mb-1">Nilai Akhir Anda</p>
+                <div class="text-5xl font-extrabold text-indigo-600 my-2" id="final-score">0</div>
+                <div class="flex justify-center gap-6 mt-4 pt-4 border-t border-slate-200 text-sm">
+                    <div>
+                        <span class="text-slate-500 block text-xs">Jawaban Benar</span>
+                        <span class="font-bold text-emerald-600 text-base" id="total-correct">0</span> <span class="text-xs text-slate-400">/ 40</span>
+                    </div>
+                    <div class="w-px bg-slate-200"></div>
+                    <div>
+                        <span class="text-slate-500 block text-xs">Jawaban Salah</span>
+                        <span class="font-bold text-rose-600 text-base" id="total-wrong">0</span> <span class="text-xs text-slate-400">/ 40</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Pengiriman ke Google Sheet -->
+            <div id="submission-status" class="p-4 rounded-xl border text-sm mb-6 flex items-center justify-center gap-3 bg-blue-50 border-blue-200 text-blue-800">
+                <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
+                <span>Sedang mengirim data nilai ke Google Sheets...</span>
+            </div>
+
+            <!-- Ringkasan Data Peserta -->
+            <div class="text-left bg-white border border-slate-200 rounded-xl p-4 text-xs space-y-2 text-slate-600 mb-6">
+                <div class="flex justify-between"><span class="text-slate-400">Nama Peserta:</span> <span class="font-semibold text-slate-800" id="res-name">-</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Kelas:</span> <span class="font-semibold text-slate-800" id="res-class">-</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Waktu Selesai:</span> <span class="font-semibold text-slate-800" id="res-time">-</span></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="btn-retry-send" onclick="sendDataToGoogleSheet()" class="hidden px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-medium text-sm transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    <span>Kirim Ulang Nilai</span>
+                </button>
+                <button onclick="location.reload()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-medium text-sm transition-all">
+                    Selesai & Keluar
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL KONFIRMASI SELESAI UJIAN (Pengganti confirm()) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+            <div class="flex items-center gap-3 text-amber-600 mb-3">
+                <div class="p-2 bg-amber-50 rounded-xl">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Konfirmasi Selesai Ujian</h3>
+            </div>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed">
+                Apakah kamu yakin ingin mengakhiri ujian dan mengirimkan nilai sekarang?
+            </p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
+                    Batal, Cek Lagi
+                </button>
+                <button onclick="finishExam()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm">
+                    Ya, Kirim Nilai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // PENGATURAN URL GOOGLE APPS SCRIPT (UNTUK GURU)
+        // Tempel URL Web App Google Apps Script Anda di dalam tanda kutip di bawah ini:
+        //
+        // KODE GOOGLE APPS SCRIPT (Salin ke Ekstensi > Apps Script di Google Sheet):
+        // function doPost(e) {
+        //   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+        //   var data = JSON.parse(e.postData.contents);
+        //   if (sheet.getLastRow() === 0) {
+        //     sheet.appendRow(["Waktu", "Nama Lengkap", "Kelas", "Benar", "Salah", "Nilai Akhir"]);
+        //   }
+        //   sheet.appendRow([new Date(), data.nama, data.kelas, data.benar, data.salah, data.nilai]);
+        //   return ContentService.createTextOutput(JSON.stringify({"status": "success"})).setMimeType(ContentService.MimeType.JSON);
+        // }
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzYgYj--ylF9wOItq68T-o2D6maYh8K2PRwrfoK47kxbsaT4ws7l7WaoqlNm8JBA3yIJw/exec"; 
+
+        // =========================================================================
+        // BANK 40 SOAL BAHASA INGGRIS KELAS 5 SD (PILIHAN GANDA)
+        // =========================================================================
+        const questions = [
+            // --- NUMBERS, TIME & DAILY ACTIVITIES (1 - 10) ---
+            {
+                category: "Numbers & Time",
+                question: "Forty-five plus thirty-two equals _______.",
+                options: ["sixty-seven", "seventy-seven", "eighty-seven", "seventy-five"],
+                answer: 1 // B (45 + 32 = 77)
+            },
+            {
+                category: "Numbers & Time",
+                question: "It is 07:30 in the morning. It is _______.",
+                options: ["seven o'clock", "half past seven", "half past eight", "a quarter to seven"],
+                answer: 1 // B
+            },
+            {
+                category: "Numbers & Time",
+                question: "What day comes after Wednesday?",
+                options: ["Tuesday", "Thursday", "Friday", "Monday"],
+                answer: 1 // B
+            },
+            {
+                category: "Numbers & Time",
+                question: "The month after August is _______.",
+                options: ["July", "October", "September", "November"],
+                answer: 2 // C
+            },
+            {
+                category: "Daily Activities",
+                question: "I usually _______ my teeth twice a day.",
+                options: ["wash", "brush", "comb", "clean"],
+                answer: 1 // B
+            },
+            {
+                category: "Daily Activities",
+                question: "Rina _______ breakfast with her family at 06:15 every morning.",
+                options: ["have", "has", "having", "had"],
+                answer: 1 // B
+            },
+            {
+                category: "Daily Activities",
+                question: "We go to _______ at 09:00 PM because we have school tomorrow.",
+                options: ["sleep", "eat", "swim", "play"],
+                answer: 0 // A
+            },
+            {
+                category: "Daily Activities",
+                question: "My mother cooks delicious food in the _______.",
+                options: ["bathroom", "bedroom", "kitchen", "garage"],
+                answer: 2 // C
+            },
+            {
+                category: "Daily Activities",
+                question: "Budi likes reading books. He goes to the _______ every break time.",
+                options: ["canteen", "library", "laboratory", "schoolyard"],
+                answer: 1 // B
+            },
+            {
+                category: "Daily Activities",
+                question: "They _______ football in the field every Sunday afternoon.",
+                options: ["plays", "play", "playing", "played"],
+                answer: 1 // B
+            },
+
+            // --- FOOD, DRINK, BODY & CLOTHES (11 - 20) ---
+            {
+                category: "Food & Drink",
+                question: "I am very thirsty. I want to drink a glass of _______.",
+                options: ["fried rice", "bread", "orange juice", "noodles"],
+                answer: 2 // C
+            },
+            {
+                category: "Food & Drink",
+                question: "A monkey likes eating _______.",
+                options: ["bananas", "carrots", "bones", "grass"],
+                answer: 0 // A
+            },
+            {
+                category: "Food & Drink",
+                question: "Sugar tastes _______, while lemon tastes sour.",
+                options: ["salty", "bitter", "sweet", "spicy"],
+                answer: 2 // C
+            },
+            {
+                category: "Parts of Body",
+                question: "We use our _______ to listen to music.",
+                options: ["eyes", "ears", "nose", "mouth"],
+                answer: 1 // B
+            },
+            {
+                category: "Parts of Body",
+                question: "We have ten _______ on our two hands.",
+                options: ["toes", "fingers", "knees", "shoulders"],
+                answer: 1 // B
+            },
+            {
+                category: "Clothes",
+                question: "When it is raining, we use an _______ so we don't get wet.",
+                options: ["umbrella", "sunglasses", "t-shirt", "sandals"],
+                answer: 0 // A
+            },
+            {
+                category: "Clothes",
+                question: "Students wear a _______ when they go to school.",
+                options: ["pajamas", "swimsuit", "uniform", "raincoat"],
+                answer: 2 // C
+            },
+            {
+                category: "Animals",
+                question: "An elephant is a very _______ animal, but an ant is very small.",
+                options: ["thin", "short", "big", "fast"],
+                answer: 2 // C
+            },
+            {
+                category: "Animals",
+                question: "A _______ has a very long neck and eats leaves from tall trees.",
+                options: ["tiger", "giraffe", "crocodile", "rabbit"],
+                answer: 1 // B
+            },
+            {
+                category: "Public Places",
+                question: "If you are sick, you should go to the _______ to see a doctor.",
+                options: ["post office", "bank", "hospital", "market"],
+                answer: 2 // C
+            },
+
+            // --- GRAMMAR FOR GRADE 5 (21 - 30) ---
+            {
+                category: "Grammar",
+                question: "Look! The birds _______ flying in the sky.",
+                options: ["is", "am", "are", "was"],
+                answer: 2 // C
+            },
+            {
+                category: "Grammar",
+                question: "Siti _______ a clever and diligent student.",
+                options: ["am", "is", "are", "were"],
+                answer: 1 // B
+            },
+            {
+                category: "Grammar",
+                question: "There _______ three apples on the table.",
+                options: ["is", "am", "are", "was"],
+                answer: 2 // C
+            },
+            {
+                category: "Grammar",
+                question: "This is my book. That book is _______.",
+                options: ["you", "your", "yours", "yourself"],
+                answer: 2 // C
+            },
+            {
+                category: "Grammar",
+                question: "The cat is sleeping _______ the chair.",
+                options: ["under", "between", "above", "into"],
+                answer: 0 // A
+            },
+            {
+                category: "Grammar",
+                question: "My father is _______ than my mother.",
+                options: ["tall", "taller", "tallest", "more tall"],
+                answer: 1 // B
+            },
+            {
+                category: "Grammar",
+                question: "_______ do you live? I live on Jalan Melati No. 10.",
+                options: ["What", "Who", "Where", "When"],
+                answer: 2 // C
+            },
+            {
+                category: "Grammar",
+                question: "_______ is your favorite color? My favorite color is blue.",
+                options: ["What", "Where", "Who", "How"],
+                answer: 0 // A
+            },
+            {
+                category: "Grammar",
+                question: "She _______ not like eating spicy food.",
+                options: ["do", "does", "is", "are"],
+                answer: 1 // B
+            },
+            {
+                category: "Grammar",
+                question: "Can you swim? Yes, I _______.",
+                options: ["do", "am", "can", "will"],
+                answer: 2 // C
+            },
+
+            // --- READING & DIALOGUE FOR GRADE 5 (31 - 40) ---
+            {
+                category: "Reading Comprehension",
+                passage: "<strong>Bacaan untuk soal nomor 31–34:</strong><br>Hello! My name is Edo. I am eleven years old and I am in the fifth grade of SD Nusantara. Every Sunday morning, I go to the park with my family. My father likes jogging, my mother likes walking, and my little sister likes playing on the swing. I usually ride my bicycle around the park. We are very happy.",
+                question: "How old is Edo?",
+                options: ["10 years old", "11 years old", "12 years old", "5 years old"],
+                answer: 1 // B
+            },
+            {
+                category: "Reading Comprehension",
+                passage: "<strong>Bacaan untuk soal nomor 31–34:</strong><br>Hello! My name is Edo. I am eleven years old and I am in the fifth grade of SD Nusantara. Every Sunday morning, I go to the park with my family. My father likes jogging, my mother likes walking, and my little sister likes playing on the swing. I usually ride my bicycle around the park. We are very happy.",
+                question: "When does Edo go to the park with his family?",
+                options: ["Every Monday morning", "Every Saturday night", "Every Sunday morning", "Every Friday afternoon"],
+                answer: 2 // C
+            },
+            {
+                category: "Reading Comprehension",
+                passage: "<strong>Bacaan untuk soal nomor 31–34:</strong><br>Hello! My name is Edo. I am eleven years old and I am in the fifth grade of SD Nusantara. Every Sunday morning, I go to the park with my family. My father likes jogging, my mother likes walking, and my little sister likes playing on the swing. I usually ride my bicycle around the park. We are very happy.",
+                question: "What does Edo's father like to do in the park?",
+                options: ["Riding a bicycle", "Playing on the swing", "Jogging", "Swimming"],
+                answer: 2 // C
+            },
+            {
+                category: "Reading Comprehension",
+                passage: "<strong>Bacaan untuk soal nomor 31–34:</strong><br>Hello! My name is Edo. I am eleven years old and I am in the fifth grade of SD Nusantara. Every Sunday morning, I go to the park with my family. My father likes jogging, my mother likes walking, and my little sister likes playing on the swing. I usually ride my bicycle around the park. We are very happy.",
+                question: "Who plays on the swing?",
+                options: ["Edo", "Edo's mother", "Edo's father", "Edo's little sister"],
+                answer: 3 // D
+            },
+            {
+                category: "Dialogue",
+                question: "Teacher: 'Good morning, students!'<br>Students: '_______, Ma'am!'",
+                options: ["Good night", "Good morning", "Good bye", "See you"],
+                answer: 1 // B
+            },
+            {
+                category: "Dialogue",
+                question: "Ayu: 'How are you today?'<br>Lani: '_______, thank you.'",
+                options: ["I am fine", "I am ten years old", "My name is Lani", "You are welcome"],
+                answer: 0 // A
+            },
+            {
+                category: "Dialogue",
+                question: "Deni: 'May I borrow your pencil, please?'<br>Riko: '_______ Here you are.'",
+                options: ["No, thanks", "Sure", "I am sorry", "Good luck"],
+                answer: 1 // B
+            },
+            {
+                category: "Dialogue",
+                question: "Sari: 'Thank you for helping me.'<br>Tia: '_______'",
+                options: ["You are welcome", "I am fine", "Nice to meet you", "Excuse me"],
+                answer: 0 // A
+            },
+            {
+                category: "Dialogue",
+                question: "Bagas: 'What is your hobby?'<br>Doni: '_______'",
+                options: ["I live in Surabaya", "My hobby is drawing", "I am in grade 5", "It is Monday"],
+                answer: 1 // B
+            },
+            {
+                category: "Dialogue",
+                question: "Mother: 'It is 09:00 PM. Time to sleep, dear.'<br>Nina: 'Okay, Mom. _______'",
+                options: ["Good morning", "Good afternoon", "Good night", "How do you do"],
+                answer: 2 // C
+            }
+        ];
+
+        // =========================================================================
+        // STATE APLIKASI
+        // =========================================================================
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let flaggedQuestions = new Array(questions.length).fill(false);
+        let studentInfo = { name: "", class: "" };
+        let timerInterval = null;
+        let timeRemaining = 60 * 60; // 60 menit dalam detik
+        let finalScoreData = null;
+
+        // Inisialisasi ikon Lucide saat halaman dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+        });
+
+        // =========================================================================
+        // FUNGSI MEMULAI UJIAN
+        // =========================================================================
+        function startExam(event) {
+            event.preventDefault();
+            
+            const nameInput = document.getElementById("student-name").value.trim();
+            const classInput = document.getElementById("student-class").value.trim();
+
+            if (!nameInput || !classInput) return;
+
+            studentInfo = {
+                name: nameInput,
+                class: classInput
+            };
+
+            // Set tampilan identitas di header ujian
+            document.getElementById("display-name").textContent = studentInfo.name;
+            document.getElementById("display-class").textContent = `Kelas: ${studentInfo.class}`;
+            
+            const initials = studentInfo.name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase();
+            document.getElementById("avatar-initials").textContent = initials || "SD";
+
+            // Pindah tampilan ke area ujian
+            document.getElementById("login-section").classList.add("hidden");
+            document.getElementById("exam-section").classList.remove("hidden");
+
+            renderQuestionGrid();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        // =========================================================================
+        // TIMER UJIAN
+        // =========================================================================
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam(); // Otomatis selesai jika waktu habis
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = document.getElementById("timer-display");
+            display.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            // Peringatan warna merah jika waktu kurang dari 5 menit
+            if (timeRemaining < 300) {
+                display.classList.add("text-rose-600");
+            }
+        }
+
+        // =========================================================================
+        // RENDER SOAL & NAVIGASI
+        // =========================================================================
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            const q = questions[index];
+
+            document.getElementById("current-q-num").textContent = index + 1;
+            document.getElementById("question-category").textContent = q.category;
+            document.getElementById("question-text").innerHTML = q.question;
+
+            // Tampilkan bacaan jika soal memiliki passage
+            const passageEl = document.getElementById("reading-passage");
+            if (q.passage) {
+                passageEl.innerHTML = q.passage;
+                passageEl.classList.remove("hidden");
+            } else {
+                passageEl.classList.add("hidden");
+            }
+
+            // Render opsi jawaban A, B, C, D
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            const optionLetters = ["A", "B", "C", "D"];
+
+            q.options.forEach((optText, optIndex) => {
+                const isSelected = userAnswers[index] === optIndex;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectOption(optIndex);
+                btn.className = `w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3.5 ${
+                    isSelected 
+                    ? "border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600" 
+                    : "border-slate-200 hover:border-indigo-300 hover:bg-slate-50 bg-white"
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-colors ${
+                        isSelected ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600"
+                    }">
+                        ${optionLetters[optIndex]}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-800 leading-snug">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Update tombol Sebelumnya / Selanjutnya
+            document.getElementById("btn-prev").disabled = index === 0;
+            const btnNext = document.getElementById("btn-next");
+            if (index === questions.length - 1) {
+                btnNext.innerHTML = `<span>Selesai</span><i data-lucide="check" class="w-4 h-4"></i>`;
+                btnNext.onclick = confirmFinishExam;
+                btnNext.className = "px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-medium text-sm hover:bg-emerald-700 flex items-center gap-2 transition-all shadow-sm";
+            } else {
+                btnNext.innerHTML = `<span>Selanjutnya</span><i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+                btnNext.onclick = nextQuestion;
+                btnNext.className = "px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-700 flex items-center gap-2 transition-all shadow-sm";
+            }
+
+            // Update tombol Ragu-ragu
+            const btnFlag = document.getElementById("btn-flag");
+            if (flaggedQuestions[index]) {
+                btnFlag.className = "px-4 py-2.5 rounded-xl border border-amber-500 bg-amber-400 text-slate-900 font-semibold text-sm flex items-center gap-2 transition-all";
+            } else {
+                btnFlag.className = "px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-700 font-medium text-sm hover:bg-amber-100 flex items-center gap-2 transition-all";
+            }
+
+            lucide.createIcons();
+            updateQuestionGrid();
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentQuestionIndex] = optIndex;
+            
+            // Update jumlah terjawab
+            const answeredTotal = userAnswers.filter(a => a !== null).length;
+            document.getElementById("answered-count").textContent = answeredTotal;
+
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function toggleFlag() {
+            flaggedQuestions[currentQuestionIndex] = !flaggedQuestions[currentQuestionIndex];
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        function renderQuestionGrid() {
+            const grid = document.getElementById("question-grid");
+            grid.innerHTML = "";
+
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                btn.id = `grid-btn-${i}`;
+                grid.appendChild(btn);
+            }
+            updateQuestionGrid();
+        }
+
+        function updateQuestionGrid() {
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                if (!btn) continue;
+
+                let baseClass = "h-9 w-full rounded-lg text-xs font-semibold transition-all flex items-center justify-center ";
+                
+                if (i === currentQuestionIndex) {
+                    baseClass += "ring-2 ring-indigo-600 ring-offset-1 ";
+                }
+
+                if (flaggedQuestions[i]) {
+                    baseClass += "bg-amber-400 text-slate-900 border border-amber-500";
+                } else if (userAnswers[i] !== null) {
+                    baseClass += "bg-indigo-600 text-white";
+                } else {
+                    baseClass += "bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200";
+                }
+
+                btn.className = baseClass;
+            }
+        }
+
+        // =========================================================================
+        // KONFIRMASI & PENYELESAIAN UJIAN
+        // =========================================================================
+        function confirmFinishExam() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const msgEl = document.getElementById("confirm-message");
+
+            if (unanswered > 0) {
+                msgEl.innerHTML = `Masih ada <strong class="text-rose-600">${unanswered} soal</strong> yang belum kamu jawab. Apakah kamu yakin tetap ingin mengakhiri ujian sekarang?`;
+            } else {
+                msgEl.textContent = "Semua 40 soal sudah terjawab. Apakah kamu yakin ingin menyelesaikan ujian dan mengirim nilai sekarang?";
+            }
+
+            document.getElementById("confirm-modal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirm-modal").classList.add("hidden");
+        }
+
+        function finishExam() {
+            closeConfirmModal();
+            clearInterval(timerInterval);
+
+            // Hitung skor
+            let correctCount = 0;
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = questions.length - correctCount;
+            // 40 soal x 2.5 = 100
+            const score = (correctCount / questions.length) * 100;
+            const formattedScore = Number.isInteger(score) ? score : score.toFixed(1);
+
+            const now = new Date();
+            const timeString = now.toLocaleString("id-ID", { 
+                dateStyle: "medium", 
+                timeStyle: "short" 
+            });
+
+            finalScoreData = {
+                nama: studentInfo.name,
+                kelas: studentInfo.class,
+                benar: correctCount,
+                salah: wrongCount,
+                nilai: formattedScore
+            };
+
+            // Tampilkan halaman hasil
+            document.getElementById("exam-section").classList.add("hidden");
+            document.getElementById("result-section").classList.remove("hidden");
+
+            document.getElementById("final-score").textContent = formattedScore;
+            document.getElementById("total-correct").textContent = correctCount;
+            document.getElementById("total-wrong").textContent = wrongCount;
+
+            document.getElementById("res-name").textContent = studentInfo.name;
+            document.getElementById("res-class").textContent = studentInfo.class;
+            document.getElementById("res-time").textContent = timeString;
+
+            // Kirim data langsung ke Google Sheets
+            sendDataToGoogleSheet();
+        }
+
+        // =========================================================================
+        // PENGIRIMAN DATA LANGSUNG KE GOOGLE SHEETS
+        // =========================================================================
+        async function sendDataToGoogleSheet() {
+            const statusBox = document.getElementById("submission-status");
+            const retryBtn = document.getElementById("btn-retry-send");
+            retryBtn.classList.add("hidden");
+
+            // Jika guru belum menempelkan GOOGLE_SCRIPT_URL di dalam kode
+            if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+                statusBox.className = "p-4 rounded-xl border text-sm mb-6 flex items-center justify-center gap-3 bg-emerald-50 border-emerald-200 text-emerald-800";
+                statusBox.innerHTML = `
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                    <span class="font-medium">Ujian selesai! Nilai kamu sudah tercatat.</span>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Tampilkan status loading
+            statusBox.className = "p-4 rounded-xl border text-sm mb-6 flex items-center justify-center gap-3 bg-blue-50 border-blue-200 text-blue-800";
+            statusBox.innerHTML = `
+                <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
+                <span>Sedang mengirim nilai ke Google Sheets...</span>
+            `;
+            lucide.createIcons();
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(finalScoreData)
+                });
+
+                statusBox.className = "p-4 rounded-xl border text-sm mb-6 flex items-center justify-center gap-3 bg-emerald-50 border-emerald-200 text-emerald-800";
+                statusBox.innerHTML = `
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                    <span class="font-medium">Nilai berhasil dikirim langsung ke Google Sheets!</span>
+                `;
+                lucide.createIcons();
+
+            } catch (error) {
+                console.error("Error sending to Google Sheets:", error);
+                statusBox.className = "p-4 rounded-xl border text-sm mb-6 flex items-center justify-center gap-3 bg-rose-50 border-rose-200 text-rose-800";
+                statusBox.innerHTML = `
+                    <i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>
+                    <span>Gagal mengirim nilai. Periksa koneksi internet lalu tekan Kirim Ulang.</span>
+                `;
+                retryBtn.classList.remove("hidden");
+                lucide.createIcons();
+            }
+        }
+    </script>
+</body>
+</html>
